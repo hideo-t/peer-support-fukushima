@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般社団法人ピアサポふくしま | 障がいが障害にならない福島へ</title>
+<meta name="description" content="一般社団法人ピアサポふくしま。就労継続支援B型事業所「みんな」、菓子・雑貨店「つながれ」を運営。障がいのある方が自分らしく生きられる福島を目指しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* 白ベース・淡いパステル調 */
+  --primary: #5a9a7f;
+  --primary-light: #7eb89e;
+  --primary-dark: #3d7a5f;
+  --primary-pale: #e8f4ed;
+  --primary-mist: #f5faf7;
+  --accent: #e8a04a;
+  --accent-light: #f5c97a;
+  --white: #ffffff;
+  --bg: #fafcfb;
+  --bg-gray: #f5f7f6;
+  --text: #2d3a34;
+  --text-light: #4a5a52;
+  --text-muted: #7a8a82;
+  --border: #e0e8e4;
+  --border-light: #eef2f0;
+  --shadow: rgba(90, 154, 127, 0.08);
+  --shadow-lg: rgba(90, 154, 127, 0.15);
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-round: "Zen Maru Gothic", sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 72px; /* 固定ボタン分 */
+}
+
+/* ══════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow 0.3s;
+}
+header.scrolled {
+  box-shadow: 0 2px 20px var(--shadow);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--primary-dark);
+}
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--white);
+}
+.logo-text {
+  font-family: var(--font-round);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.logo-sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+  display: block;
+  letter-spacing: 0.05em;
+}
+
+/* PC NAV */
+.nav-links {
+  display: none;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover::after { width: 100%; }
+
+/* BURGER */
+.burger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--primary-dark);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--white);
+  z-index: 99;
+  padding: 24px;
+  overflow-y: auto;
+}
+.mobile-menu.open { display: block; }
+.mobile-menu ul {
+  list-style: none;
+}
+.mobile-menu li {
+  border-bottom: 1px solid var(--border-light);
+}
+.mobile-menu a {
+  display: block;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════
+   HERO SLIDER
+   ══════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 70vh;
+  min-height: 400px;
+  max-height: 600px;
+  margin-top: 64px;
+  overflow: hidden;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.3) 0%,
+    rgba(255,255,255,0.5) 50%,
+    rgba(255,255,255,0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-family: var(--font-round);
+  font-size: clamp(24px, 6vw, 36px);
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+/* ══════════════════════════════════════
+   SECTION COMMON
+   ══════════════════════════════════════ */
+.section {
+  padding: 64px 20px;
+}
+.section-white { background: var(--white); }
+.section-gray { background: var(--bg-gray); }
+.section-pale { background: var(--primary-mist); }
+
+.section-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-round);
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ══════════════════════════════════════
+   NEWS
+   ══════════════════════════════════════ */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  transition: all 0.3s;
+}
+.news-item:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+.news-thumb {
+  width: 80px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.news-content { flex: 1; }
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.news-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.news-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+}
+.news-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════
+   BUSINESS CARDS
+   ══════════════════════════════════════ */
+.business-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.business-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 24px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.business-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px var(--shadow-lg);
+}
+.business-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.business-body {
+  padding: 24px;
+}
+.business-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+.business-name {
+  font-family: var(--font-round);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+.business-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.business-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.business-link:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════
+   SUPPORTERS
+   ══════════════════════════════════════ */
+.supporters-official {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.supporter-card {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.supporter-card:hover {
+  box-shadow: 0 4px 16px rgba(232, 160, 74, 0.2);
+}
+.supporter-logo {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+.supporter-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.supporters-list {
+  background: var(--bg-gray);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.supporters-list-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  letter-spacing: 0.1em;
+}
+.supporters-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.supporters-links a {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+}
+.supporters-links a:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════
+   GALLERY
+   ══════════════════════════════════════ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gallery-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+.gallery-more {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding-top: 16px;
+}
+.gallery-more a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════
+   COMPANY
+   ══════════════════════════════════════ */
+.company-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: 0 4px 24px var(--shadow);
+}
+.company-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+.company-logo {
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--white);
+}
+.company-name {
+  font-family: var(--font-round);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 2px;
+}
+.company-name-en {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+.company-table {
+  width: 100%;
+}
+.company-table tr {
+  border-bottom: 1px solid var(--border-light);
+}
+.company-table tr:last-child { border-bottom: none; }
+.company-table th,
+.company-table td {
+  padding: 12px 0;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: top;
+}
+.company-table th {
+  width: 100px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.company-table td {
+  color: var(--text);
+}
+
+/* ══════════════════════════════════════
+   HEARTSHIP
+   ══════════════════════════════════════ */
+.heartship-banner {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.heartship-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+}
+.heartship-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+.heartship-title {
+  font-family: var(--font-round);
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.heartship-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+  max-width: 400px;
+  margin: 0 auto 24px;
+}
+.heartship-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+.heartship-num {
+  font-family: var(--font-round);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+.heartship-unit {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* ══════════════════════════════════════
+   CTA BANNER
+   ══════════════════════════════════════ */
+.cta-banner {
+  background: var(--primary-pale);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+}
+.cta-title {
+  font-family: var(--font-round);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+.cta-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  transition: all 0.3s;
+}
+.cta-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow-lg);
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+footer {
+  background: var(--primary-dark);
+  color: rgba(255,255,255,0.8);
+  padding: 48px 20px 100px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-round);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.footer-tagline {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-copy {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ══════════════════════════════════════
+   FIXED BOTTOM BAR (MOBILE)
+   ══════════════════════════════════════ */
+.fixed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  box-shadow: 0 -4px 20px var(--shadow);
+}
+.fixed-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.3s;
+  border-right: 1px solid var(--border-light);
+}
+.fixed-btn:last-child { border-right: none; }
+.fixed-btn:hover,
+.fixed-btn:active {
+  background: var(--primary-pale);
+  color: var(--primary);
+}
+.fixed-btn-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.fixed-btn.primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.fixed-btn.primary:hover {
+  background: var(--primary-dark);
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════
+   PC STYLES
+   ══════════════════════════════════════ */
+@media (min-width: 769px) {
+  body { padding-bottom: 0; }
+  .burger { display: none; }
+  .nav-links { display: flex; }
+  .fixed-bar { display: none; }
+  .business-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section { padding: 80px 40px; }
+  .hero { height: 80vh; max-height: 700px; }
+}
+
+@media (min-width: 1024px) {
+  .header-inner { padding: 0 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🤝</div>
+      <div>
+        <span class="logo-text">ピアサポふくしま</span>
+        <span class="logo-sub">一般社団法人</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#business">事業内容</a></li>
+      <li><a href="#supporters">応援企業</a></li>
+      <li><a href="#gallery">ギャラリー</a></li>
+      <li><a href="#company">会社概要</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <button class="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#business" onclick="closeMenu()">事業内容</a></li>
+    <li><a href="#supporters" onclick="closeMenu()">応援企業</a></li>
+    <li><a href="#gallery" onclick="closeMenu()">ギャラリー</a></li>
+    <li><a href="#company" onclick="closeMenu()">会社概要</a></li>
+    <li><a href="#contact" onclick="closeMenu()">お問い合わせ</a></li>
+  </ul>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <div class="hero-slide active">
+    <img src="images/building.jpg" alt="事業所外観">
+  </div>
+  <div class="hero-slide">
+    <img src="images/entrance.jpg" alt="事業所入口">
+  </div>
+  <div class="hero-slide">
+    <img src="images/sakura.jpg" alt="活動の様子">
+  </div>
+  <div class="hero-overlay">
+    <span class="hero-badge">一般社団法人</span>
+    <h1 class="hero-title">ピアサポふくしま</h1>
+    <p class="hero-sub">
+      障がいが障害にならない福島へ。<br>
+      当事者とともに、地域とともに。
+    </p>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section section-white" id="news">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">News</p>
+      <h2 class="section-title">お知らせ</h2>
+    </div>
+    <div class="news-list fade-in">
+      <div class="news-item">
+        <img src="images/signboard.jpg" alt="" class="news-thumb">
+        <div class="news-content">
+          <div class="news-meta">
+            <span class="news-date">2026.05.01</span>
+            <span class="news-tag">お知らせ</span>
+          </div>
+          <p class="news-title">コーポレートサイトをオープンしました</p>
+        </div>
+      </div>
+      <div class="news-item">
+        <img src="images/sakura.jpg" alt="" class="news-thumb">
+        <div class="news-content">
+          <div class="news-meta">
+            <span class="news-date">Coming Soon</span>
+            <span class="news-tag">イベント</span>
+          </div>
+          <p class="news-title">春のイベント情報</p>
+        </div>
+      </div>
+      <div class="news-item">
+        <img src="images/entrance.jpg" alt="" class="news-thumb">
+        <div class="news-content">
+          <div class="news-meta">
+            <span class="news-date">Coming Soon</span>
+            <span class="news-tag">採用</span>
+          </div>
+          <p class="news-title">スタッフ・利用者募集について</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section class="section section-gray" id="business">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">Business</p>
+      <h2 class="section-title">事業内容</h2>
+      <p class="section-desc">障がいのある方が自分らしく働き、暮らせる場所を。</p>
+    </div>
+
+    <div class="business-grid fade-in">
+      <div class="business-card">
+        <img src="images/entrance.jpg" alt="みんな" class="business-img">
+        <div class="business-body">
+          <span class="business-badge">就労継続支援B型</span>
+          <h3 class="business-name">minna（みんな）</h3>
+          <p class="business-desc">
+            「みんな」でつくる「みんな」の居場所。自分らしく生きるをみつけよう。
+            食事・送迎・内職作業・ショップ運営・イベント活動など多彩なプログラムを提供しています。
+          </p>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
+            📍 郡山市安積町日出山3丁目294
+          </p>
+          <a href="#contact" class="business-link">詳しく見る →</a>
+        </div>
+      </div>
+
+      <div class="business-card">
+        <img src="images/interior.jpg" alt="つながれ" class="business-img">
+        <div class="business-body">
+          <span class="business-badge">菓子・雑貨店</span>
+          <h3 class="business-name">tunagara（つながれ）</h3>
+          <p class="business-desc">
+            障がい当事者の手で生み出した温かい商品で地域とつながる。
+            オリジナルワッフル「わもなるみー」など、心のこもった商品を販売しています。
+          </p>
+          <a href="#contact" class="business-link">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEARTSHIP -->
+    <div class="heartship-banner fade-in" style="margin-top:32px">
+      <span class="heartship-badge">HEARTSHIP FUKUSHIMA</span>
+      <h3 class="heartship-title">ハートシップふくしま</h3>
+      <p class="heartship-desc">
+        福島の福祉を、みんなで支える。<br>
+        賛同企業100社を目指すプロジェクト。
+      </p>
+      <div class="heartship-count">
+        <span class="heartship-num">100</span>
+        <span class="heartship-unit">社目標</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORTERS -->
+<section class="section section-white" id="supporters">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">Supporters</p>
+      <h2 class="section-title">応援企業</h2>
+      <p class="section-desc">私たちの活動を支えてくださる企業様をご紹介します。</p>
+    </div>
+
+    <div class="supporters-official fade-in">
+      <div class="supporter-card">
+        <div class="supporter-logo">🏢</div>
+        <p class="supporter-name">募集中</p>
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-logo">🏢</div>
+        <p class="supporter-name">募集中</p>
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-logo">🏢</div>
+        <p class="supporter-name">募集中</p>
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-logo">🏢</div>
+        <p class="supporter-name">募集中</p>
+      </div>
+    </div>
+
+    <div class="supporters-list fade-in">
+      <p class="supporters-list-title">📋 賛同企業一覧（あいうえお順）</p>
+      <div class="supporters-links">
+        <span style="color:var(--text-muted);font-size:13px">賛同企業を募集中です</span>
+      </div>
+    </div>
+
+    <div class="cta-banner fade-in" style="margin-top:32px">
+      <h4 class="cta-title">応援企業になりませんか？</h4>
+      <p class="cta-desc">オフィシャルサポーター・賛同企業を募集しています。</p>
+      <a href="#contact" class="cta-btn">📩 お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-pale" id="gallery">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">Gallery</p>
+      <h2 class="section-title">ギャラリー</h2>
+      <p class="section-desc">活動の様子をご紹介します。</p>
+    </div>
+
+    <div class="gallery-grid fade-in">
+      <div class="gallery-item">
+        <img src="images/building.jpg" alt="事業所外観">
+      </div>
+      <div class="gallery-item">
+        <img src="images/entrance.jpg" alt="事業所入口">
+      </div>
+      <div class="gallery-item">
+        <img src="images/interior.jpg" alt="店内の様子">
+      </div>
+      <div class="gallery-item">
+        <img src="images/signboard.jpg" alt="看板">
+      </div>
+      <div class="gallery-item">
+        <img src="images/sakura.jpg" alt="活動の様子">
+      </div>
+      <div class="gallery-item">
+        <img src="images/nature.jpg" alt="自然">
+      </div>
+    </div>
+    <div class="gallery-more fade-in">
+      <a href="#">すべての写真を見る →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section class="section section-white" id="company">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">Company</p>
+      <h2 class="section-title">会社概要</h2>
+    </div>
+
+    <div class="company-card fade-in">
+      <div class="company-header">
+        <div class="company-logo">🤝</div>
+        <div>
+          <p class="company-name">一般社団法人ピアサポふくしま</p>
+          <p class="company-name-en">PEER SUPPORT FUKUSHIMA</p>
+        </div>
+      </div>
+      <table class="company-table">
+        <tr>
+          <th>法人名</th>
+          <td>一般社団法人ピアサポふくしま</td>
+        </tr>
+        <tr>
+          <th>代表者</th>
+          <td>ふくとんぼ（代表理事）</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>福島県郡山市安積町日出山3丁目294</td>
+        </tr>
+        <tr>
+          <th>設立</th>
+          <td>令和○年○月</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>
+            ・就労継続支援B型事業所「minna（みんな）」の運営<br>
+            ・菓子・雑貨店「tunagara（つながれ）」の運営<br>
+            ・ハートシップふくしまプロジェクト<br>
+            ・ピアサポート活動・講演活動
+          </td>
+        </tr>
+        <tr>
+          <th>連絡先</th>
+          <td>SNS DMまたはお問い合わせフォームより</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 代表挨拶 -->
+    <div class="cta-banner fade-in" style="margin-top:32px">
+      <h4 class="cta-title">🎤 代表あいさつ</h4>
+      <p class="cta-desc">代表理事からのメッセージをお聴きください。</p>
+      <button class="cta-btn" onclick="playGreeting()">
+        🔊 音声を再生
+      </button>
+      <audio id="greetingAudio" src="audio/greeting.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-gray" id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-desc">
+        応援企業申込・取材・事業所見学など、<br>
+        お気軽にお問い合わせください。
+      </p>
+    </div>
+
+    <div class="company-card fade-in" style="max-width:560px;margin:0 auto">
+      <form onsubmit="return false" style="display:grid;gap:16px">
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:6px">お名前 *</label>
+          <input type="text" placeholder="山田 太郎" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border-color 0.3s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:6px">会社名・団体名</label>
+          <input type="text" placeholder="株式会社〇〇" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border-color 0.3s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:6px">メールアドレス *</label>
+          <input type="email" placeholder="example@mail.com" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border-color 0.3s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:6px">お問い合わせ種別 *</label>
+          <select style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;background:var(--white)">
+            <option>応援企業申込</option>
+            <option>取材</option>
+            <option>事業所見学</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:6px">お問い合わせ内容 *</label>
+          <textarea placeholder="お気軽にご相談ください" rows="5" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:none;transition:border-color 0.3s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+        <button type="submit" style="width:100%;padding:14px;background:var(--primary);color:var(--white);border:none;border-radius:var(--radius-full);font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
+          📩 送信する
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">🤝 ピアサポふくしま</p>
+  <p class="footer-tagline">一般社団法人 | 障がいが障害にならない福島へ</p>
+  <div class="footer-links">
+    <a href="#business">事業内容</a>
+    <a href="#supporters">応援企業</a>
+    <a href="#gallery">ギャラリー</a>
+    <a href="#company">会社概要</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="#">プライバシーポリシー</a>
+  </div>
+  <p class="footer-copy">© 一般社団法人ピアサポふくしま All rights reserved.</p>
+</footer>
+
+<!-- FIXED BOTTOM BAR (MOBILE) -->
+<div class="fixed-bar">
+  <a href="https://www.instagram.com/peer_fuku" target="_blank" class="fixed-btn">
+    <span class="fixed-btn-icon">📷</span>
+    Instagram
+  </a>
+  <button class="fixed-btn" onclick="playGreeting()">
+    <span class="fixed-btn-icon">🔊</span>
+    代表あいさつ
+  </button>
+  <a href="#contact" class="fixed-btn primary">
+    <span class="fixed-btn-icon">📩</span>
+    お問い合わせ
+  </a>
+</div>
+
+<script>
+// Header scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Hero slider
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+function nextSlide() {
+  slides[currentSlide].classList.remove('active');
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add('active');
+}
+if (slides.length > 1) {
+  setInterval(nextSlide, 5000);
+}
+
+// Greeting audio
+function playGreeting() {
+  const audio = document.getElementById('greetingAudio');
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+}
+
+// Scroll animation
+const fadeElements = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+fadeElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
